@@ -19,6 +19,8 @@ python -m venv .venv
 
 Документация и отправка запросов из браузера: <http://localhost:8000/docs>
 
+![Swagger UI со списком эндпоинтов Delivery API](docs/swagger.png)
+
 ## Настройки
 
 Если сервер, порт или пользователь другие, скопируйте `.env.example` в `.env` и укажите своё подключение до запуска `setup_db.py`.
@@ -61,12 +63,24 @@ python -m venv .venv
 
 150 + 40 за каждый килограмм. Для посылок тяжелее 20 кг добавляется 100.
 
+## Тесты
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+.venv\Scripts\python -m pytest
+```
+
+PostgreSQL для тестов не нужен: заказы хранятся в памяти. Проверяются создание заказа, повторный трек-номер, порядок статусов, несуществующий заказ и расчёт стоимости. SQL-запросы тесты не покрывают.
+
 ## Структура
 
 ```
 main.py              точка входа для uvicorn
 setup_db.py          создание базы, таблиц и .env
 schema.sql           таблица orders и индексы
+requirements-dev.txt зависимости для тестов
+tests/               тесты API
+docs/                скриншот для README
 app/
   main.py            приложение FastAPI и /health
   config.py          настройки из .env
